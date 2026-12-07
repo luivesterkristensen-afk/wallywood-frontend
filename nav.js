@@ -1,5 +1,5 @@
 
-function naviagtionbar(){
+function naviagtionbar(place){
 
 const navbar = document.createElement("nav")
 const div = document.createElement("div")
@@ -18,4 +18,5 @@ div.appendChild(logIn)
 
 navbar.appendChild(div)
 navbar.appendChild(logo)
+place.appendChild(navbar)
 }
