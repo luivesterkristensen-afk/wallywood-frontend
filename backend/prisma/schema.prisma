@@ -1,0 +1,114 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ROLLER
+enum Role {
+  USER
+  ADMIN
+}
+
+// USERS
+model user {
+  id Int @id @default(autoincrement())
+  firstname String
+  lastname String
+  email String @unique
+  password String
+  role Role @default(USER)
+  refreshToken String?
+  isActive Boolean
+  createdAt DateTime @default(now()) 
+
+  ratings userRating[]
+  cartlines cartlines[]
+  
+  @@map("users")
+}
+
+// USER RATINGS
+model userRating {
+  id Int @id @default(autoincrement())
+  userId Int
+  posterId Int
+  numStars Int
+  createdAt DateTime @default(now())
+  
+  user user @relation(fields: [userId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
+
+
+  @@map("userRatings")
+}
+
+// POSTERS
+model poster {
+  id Int @id @default(autoincrement())
+  name String
+  slug String @unique
+  description String
+  image String
+  width Int
+  height Int
+  price Decimal
+  stock Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  genres genrePosterRel[]
+  ratings userRating[]
+  cartlines cartlines[]
+
+  @@map("posters")
+}
+
+// CARTLINES
+model cartlines {
+  id Int @id @default(autoincrement())
+  userId Int
+  posterId Int
+  quantity Int
+  createdAt DateTime @default(now())
+
+  user user @relation(fields: [userId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
+
+  @@unique([userId, posterId])
+  @@map("cartlines")
+}
+
+// GENRES
+model genre {
+  id Int @id @default(autoincrement())
+  title String
+  slug String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posters genrePosterRel[]
+
+  @@map("genres")
+}
+
+model genrePosterRel {
+  genreId Int
+  posterId Int
+
+  genre genre @relation(fields: [genreId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
+
+  // composite primary key
+  @@id([genreId, posterId])
+  @@map("genrePosterRel")
+}
+
+
+
+
+
