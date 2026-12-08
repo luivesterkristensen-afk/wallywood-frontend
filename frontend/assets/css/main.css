@@ -14,17 +14,3 @@
   --font-body: 'Open Sans', sans-serif;
 }
 
-.btn-cart {
-padding: 4px 16px;
-font-family: var(--font-body);
-font-size: 0.8rem;
-background: var(--button-bg);
-border: 1px solid var(--button-border);
-cursor: pointer;
-transition: background 0.2;
-}
-
-.btn-cart:hover {
-  background: var(--button-border);
-  color: var(--white);
-}
