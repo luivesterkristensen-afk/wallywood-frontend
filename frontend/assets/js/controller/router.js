@@ -1,44 +1,54 @@
-import { cartController } from "./controllers/";
-import { loginController } from "../controllers/loginController";
-import { productController } from "../controllers/productController";
+import { renderPosterList, renderPosterDetails } from "../view/posters.js";
 
-export const initRouter = (): void => {    
+export const initRouter = () => {
     window.addEventListener("hashchange", handleRoute);
-    window.addEventListener("load", handleRoute);
-    handleRoute()
+    handleRoute();
 }
 
-export const handleRoute = async (): Promise<void> => {
-
+export const handleRoute = async () => {
     const hash = window.location.hash || "#/";
-    const cleanHash = hash.replace(/^#\/?/, "")
-    const segments = cleanHash.split("/").filter(Boolean)
+    const cleanHash = hash.replace(/^#\/?/, "");
+    const segments = cleanHash.split("/").filter(Boolean);
+
+    const app = document.querySelector("#app");
+    const page = document.createElement("section");
+    const heading = document.createElement("h1");
+    page.appendChild(heading);
+    app.replaceChildren(page);
 
     if (segments.length === 0) {
+        heading.textContent = "Forside";
         return;
     }
 
-    // ["products"]
-    if (segments[0] === "products") {
-        if (segments.length === 2) {
-            await productController.renderCategoryProducts(segments[1]);
+    if (segments[0] === "plakater") {
+        if (segments.length === 1) {
+            heading.textContent = "Plakater";
+            await renderPosterList(page);
             return;
-        } else {
-            await productController.renderProductDetails(segments[2]);
+        }
+
+        if (segments.length === 2) {
+            heading.textContent = "Plakatdetaljer";
+            await renderPosterDetails(page, segments[1], heading);
             return;
         }
     }
 
-    // ["products"]
-    if (segments[0] === "cart") {
-        await cartController.renderCartList();
+    if (segments.length === 1 && segments[0] === "om-os") {
+        heading.textContent = "Om os";
         return;
     }
 
-    // ["login"]
-    if (segments[0] === "login") {
-        await loginController.renderLoginPage();
+    if (segments.length === 1 && segments[0] === "kontakt-os") {
+        heading.textContent = "Kontakt os";
         return;
     }
 
+    if (segments.length === 1 && segments[0] === "login") {
+        heading.textContent = "Login";
+        return;
+    }
+
+    heading.textContent = "Siden blev ikke fundet";
 }

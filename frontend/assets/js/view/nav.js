@@ -1,5 +1,5 @@
 
-function naviagtionbar(place){
+export function navigationbar(place){
 
 const navbar = document.createElement("nav")
 const div = document.createElement("div")
@@ -9,6 +9,17 @@ const plakater = document.createElement("a")
 const omOs = document.createElement("a")
 const kontaktOs = document.createElement("a")
 const logIn = document.createElement("a")
+
+forside.href = "#/"
+forside.textContent = "Forside"
+plakater.href = "#/plakater"
+plakater.textContent = "Plakater"
+omOs.href = "#/om-os"
+omOs.textContent = "Om os"
+kontaktOs.href = "#/kontakt-os"
+kontaktOs.textContent = "Kontakt os"
+logIn.href = "#/login"
+logIn.textContent = "Login"
 
 div.appendChild(forside)
 div.appendChild(plakater)
