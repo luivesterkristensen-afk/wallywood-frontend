@@ -10,11 +10,11 @@ export const handleRoute = async () => {
     const cleanHash = hash.replace(/^#\/?/, "");
     const segments = cleanHash.split("/").filter(Boolean);
 
-    const app = document.querySelector("#app");
+    const dynSection = document.getElementById("dyn");
     const page = document.createElement("section");
     const heading = document.createElement("h1");
     page.appendChild(heading);
-    app.replaceChildren(page);
+    dynSection.replaceChildren(page);
 
     if (segments.length === 0) {
         heading.textContent = "Forside";
