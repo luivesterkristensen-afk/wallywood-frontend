@@ -1,4 +1,4 @@
-import { renderPosterList, renderPosterDetails } from "../view/posters.js";
+
 
 export const initRouter = () => {
     window.addEventListener("hashchange", handleRoute);
@@ -24,13 +24,11 @@ export const handleRoute = async () => {
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
             heading.textContent = "Plakater";
-            await renderPosterList(page);
             return;
         }
 
         if (segments.length === 2) {
             heading.textContent = "Plakatdetaljer";
-            await renderPosterDetails(page, segments[1], heading);
             return;
         }
     }
