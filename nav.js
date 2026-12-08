@@ -1,5 +1,7 @@
 
-function naviagtionbar(place){
+ export async function nav(place) {
+    
+
 
 const navbar = document.createElement("nav")
 const div = document.createElement("div")
@@ -19,4 +21,8 @@ div.appendChild(logIn)
 navbar.appendChild(div)
 navbar.appendChild(logo)
 place.appendChild(navbar)
+
+forside = addEventListener
 }
+
+naviagtionbar()
