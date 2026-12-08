@@ -1,3 +1,4 @@
+import { plakaterSide } from "../view/plakater.js";
 
 
 export const initRouter = () => {
@@ -17,13 +18,13 @@ export const handleRoute = async () => {
     dynSection.replaceChildren(page);
 
     if (segments.length === 0) {
-        heading.textContent = "Forside";
+        
         return;
     }
 
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
-            heading.textContent = "Plakater";
+            plakaterSide(dyn)
             return;
         }
 
