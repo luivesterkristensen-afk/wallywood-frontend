@@ -1,5 +1,4 @@
 
-<<<<<<< HEAD
 export function navigationbar(place){
 
 const navbar = document.createElement("nav")
@@ -32,6 +31,3 @@ navbar.appendChild(div)
 navbar.appendChild(logo)
 place.appendChild(navbar)
 }
-=======
-
->>>>>>> a02ea16c40e712bd66b5f7c07fe32573f841e0f0
