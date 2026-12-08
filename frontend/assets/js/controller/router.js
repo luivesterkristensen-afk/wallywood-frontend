@@ -24,7 +24,7 @@ export const handleRoute = async () => {
 
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
-            plakaterSide(dyn)
+            await plakaterSide(dynSection)
             return;
         }
 
