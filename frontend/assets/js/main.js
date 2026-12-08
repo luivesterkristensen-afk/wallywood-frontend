@@ -4,8 +4,12 @@ import { dyn } from "./view/dyn.js";
 import { plakaterSide } from "./view/plakater.js";
 
 const app = document.getElementById("app")
-navigationbar(app);
-dyn(app)
-initRouter();
+init()
+
+function init(){
+    navigationbar(app);
+    dyn(app)
+    initRouter();
+}
 
 
