@@ -1,0 +1,1 @@
+export const addToCart = `<button class="btn-cart" type="button">Læg i kurv</button>`;

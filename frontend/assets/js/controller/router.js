@@ -1,4 +1,4 @@
-import { renderPosterList, renderPosterDetails } from "../view/posters.js";
+
 
 export const initRouter = () => {
     window.addEventListener("hashchange", handleRoute);
@@ -10,11 +10,11 @@ export const handleRoute = async () => {
     const cleanHash = hash.replace(/^#\/?/, "");
     const segments = cleanHash.split("/").filter(Boolean);
 
-    const app = document.querySelector("#app");
+    const dynSection = document.getElementById("dyn");
     const page = document.createElement("section");
     const heading = document.createElement("h1");
     page.appendChild(heading);
-    app.replaceChildren(page);
+    dynSection.replaceChildren(page);
 
     if (segments.length === 0) {
         heading.textContent = "Forside";
@@ -24,13 +24,11 @@ export const handleRoute = async () => {
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
             heading.textContent = "Plakater";
-            await renderPosterList(page);
             return;
         }
 
         if (segments.length === 2) {
             heading.textContent = "Plakatdetaljer";
-            await renderPosterDetails(page, segments[1], heading);
             return;
         }
     }
