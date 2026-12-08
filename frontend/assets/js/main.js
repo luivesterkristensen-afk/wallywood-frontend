@@ -4,4 +4,3 @@ import { nav } from "./view/nav.js";
 navigationbar(document.querySelector("#site-header"));
 initRouter();
 
-nav()
