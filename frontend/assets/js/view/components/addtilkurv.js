@@ -1,4 +1,4 @@
-export const addToCart = (place) => {
+export const addToCart(place) {
 
 const button = document.createElement("button")
 
