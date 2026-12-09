@@ -1,4 +1,4 @@
-import { omOs } from "../view/omos.js";
+import { omos } from "../view/omos.js";
 import { plakaterSide } from "../view/plakater.js";
 import { footer } from "../view/footer.js";
 
@@ -37,7 +37,7 @@ export const handleRoute = async () => {
     }
 
     if (segments.length === 1 && segments[0] === "om-os") {
-        omOs(dynSection);
+        omos(dynSection);
         return;
     }
 
