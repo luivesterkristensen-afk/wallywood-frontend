@@ -1,4 +1,5 @@
 import { addToCart } from "./components/addtilkurv.js"
+import { favorite } from "./components/favorite.js"
 
 export async function plakatDetails(place, selectedElement) {
     place.innerHTML = ""
@@ -18,4 +19,5 @@ export async function plakatDetails(place, selectedElement) {
 
     place.innerHTML = details
     addToCart(place.querySelector(".buttons"))
+    favorite(place.querySelector(".buttons"))
 }

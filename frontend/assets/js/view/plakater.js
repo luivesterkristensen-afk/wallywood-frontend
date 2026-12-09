@@ -1,6 +1,7 @@
 import { fetchData } from "../model/fetch.js"
 import { addToCart } from "./components/addtilkurv.js"
 import { plakatDetails } from "./plakater-detaljer.js"
+import { favorite } from "./components/favorite.js"
 
 export async function plakaterSide(place){
     place.innerHTML = ""
@@ -17,7 +18,7 @@ export async function plakaterSide(place){
         const title = document.createElement("h3")
         const pris = document.createElement("p")
 
-        card.addEventListener("click", (event) =>{
+        image.addEventListener("click", (event) =>{
             plakatDetails(place, element)
         })
 
@@ -29,10 +30,10 @@ export async function plakaterSide(place){
         card.appendChild(title)
         card.appendChild(pris)
         addToCart(card)
+        favorite(card)
 
         grid.appendChild(card)
 
-        // favoriteButton()
 
     });
     
