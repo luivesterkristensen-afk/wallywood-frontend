@@ -1,5 +1,6 @@
 import { fetchData } from "../model/fetch.js"
 import { addToCart } from "./components/addtilkurv.js"
+import { plakatDetails } from "./plakater-detaljer.js"
 
 export async function plakaterSide(place){
     place.innerHTML = ""
@@ -15,6 +16,10 @@ export async function plakaterSide(place){
         const image = document.createElement("img")
         const title = document.createElement("h3")
         const pris = document.createElement("p")
+
+        card.addEventListener("click", (event) =>{
+            plakatDetails(place, element)
+        })
 
         title.textContent = element.name
         image.src = element.image
