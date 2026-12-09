@@ -1,4 +1,6 @@
+import { omOs } from "../view/omos.js";
 import { plakaterSide } from "../view/plakater.js";
+import { footer } from "../view/footer.js";
 
 
 export const initRouter = () => {
@@ -35,7 +37,7 @@ export const handleRoute = async () => {
     }
 
     if (segments.length === 1 && segments[0] === "om-os") {
-        heading.textContent = "Om os";
+        omOs(dynSection);
         return;
     }
 
