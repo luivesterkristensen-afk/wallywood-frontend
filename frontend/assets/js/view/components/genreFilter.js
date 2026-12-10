@@ -1,5 +1,6 @@
 
 import { fetchData } from "../../model/fetch.js"
+import { farvoritSection } from "../favoritsection.js"
 
 export async function genreFilter(place, selectGenre) {
     const genres = await fetchData("http://localhost:4000/genres")
@@ -19,9 +20,12 @@ export async function genreFilter(place, selectGenre) {
             selectGenre(genre.slug)
         })
 
+        
         item.appendChild(button)
         list.appendChild(item)
     })
 
+    
+    await farvoritSection(sidebar) 
     place.appendChild(sidebar)
 }
