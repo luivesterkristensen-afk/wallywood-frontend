@@ -1,6 +1,7 @@
 import { omos } from "../view/omos.js";
 import { plakaterSide } from "../view/plakater.js";
 import { footer } from "../view/footer.js";
+import { kontaktos } from "../view/kontaktos.js";
 
 
 export const initRouter = () => {
@@ -41,8 +42,8 @@ export const handleRoute = async () => {
         return;
     }
 
-    if (segments.length === 1 && segments[0] === "kontakt-os") {
-        heading.textContent = "Kontakt os";
+        if (segments.length === 1 && segments[0] === "kontakt-os") {
+        kontaktos(dynSection);
         return;
     }
 
