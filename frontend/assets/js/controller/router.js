@@ -1,4 +1,11 @@
+<<<<<<< HEAD
+import { dyn } from "../view/dyn.js";
+import { figures, forside } from "../view/forside.js";
+=======
+import { omos } from "../view/omos.js";
+>>>>>>> 8f688aa917ac4c46d7a47b3618def209f3022375
 import { plakaterSide } from "../view/plakater.js";
+import { footer } from "../view/footer.js";
 
 
 export const initRouter = () => {
@@ -18,13 +25,21 @@ export const handleRoute = async () => {
     dynSection.replaceChildren(page);
 
     if (segments.length === 0) {
-        
+        forside(dynSection)
+        try {
+            await figures(dynSection);
+        } catch (error) {
+            console.error("Kunne ikke hente posters til forsiden:", error);
+            const errorMessage = document.createElement("p");
+            errorMessage.textContent = "Posterne kunne ikke indlæses.";
+            dynSection.appendChild(errorMessage);
+        }
         return;
     }
 
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
-            plakaterSide(dyn)
+            await plakaterSide(dynSection)
             return;
         }
 
@@ -35,7 +50,7 @@ export const handleRoute = async () => {
     }
 
     if (segments.length === 1 && segments[0] === "om-os") {
-        heading.textContent = "Om os";
+        omos(dynSection);
         return;
     }
 

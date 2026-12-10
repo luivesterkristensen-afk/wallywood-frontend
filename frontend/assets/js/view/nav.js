@@ -35,5 +35,6 @@ div.appendChild(logIn)
 
 navbar.appendChild(div)
 navbar.appendChild(logo)
+navbar.appendChild(kurvknap)
 place.appendChild(navbar)
 }
