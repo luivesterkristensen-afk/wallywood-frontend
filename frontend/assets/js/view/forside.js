@@ -1,4 +1,3 @@
-
 import { fetchData } from "../model/fetch.js";
 
 export function forside(app){
@@ -6,6 +5,7 @@ export function forside(app){
     const image = document.createElement("img");
     const overskrift = document.createElement("h1");
 
+    div.className = "forside";
     image.src = "./img/Curtains.png";
     image.alt = "";
     overskrift.textContent = "Fire tilfældige...";
@@ -23,6 +23,8 @@ export async function figures(app){
         .filter(poster => poster !== undefined);
     const div = document.createElement("div");
 
+    div.className = "plakater-grid";
+
     posters.forEach(poster => {
         const figur = document.createElement("figure");
         const figurimg = document.createElement("img");
@@ -36,7 +38,7 @@ export async function figures(app){
         figurimg.src = poster.image;
         figurimg.alt = poster.name;
         figurOverskrift.textContent = poster.name;
-        figurtext.textContent = poster.description;
+       figurtext.innerHTML = poster.description;
         figurGenreText.textContent = poster.genres
             .map(({ genre }) => genre.title)
             .join(", ");
