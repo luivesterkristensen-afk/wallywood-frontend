@@ -1,11 +1,7 @@
-<<<<<<< HEAD
-import { dyn } from "../view/dyn.js";
 import { figures, forside } from "../view/forside.js";
-=======
 import { omos } from "../view/omos.js";
->>>>>>> 8f688aa917ac4c46d7a47b3618def209f3022375
+import { kontaktos } from "../view/kontaktos.js";
 import { plakaterSide } from "../view/plakater.js";
-import { footer } from "../view/footer.js";
 
 
 export const initRouter = () => {
@@ -55,7 +51,7 @@ export const handleRoute = async () => {
     }
 
     if (segments.length === 1 && segments[0] === "kontakt-os") {
-        heading.textContent = "Kontakt os";
+        kontaktos(dynSection);
         return;
     }
 
