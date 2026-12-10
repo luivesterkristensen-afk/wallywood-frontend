@@ -8,3 +8,4 @@ button.textContent = "Læg i kurv"
 
 place.appendChild(button)
 }
+
