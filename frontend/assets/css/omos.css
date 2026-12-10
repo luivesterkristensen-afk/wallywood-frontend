@@ -1,0 +1,19 @@
+.om-os {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.om-os div {
+  width: 65%;
+}
+
+.om-os p {
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.om-os img {
+  width: 33%;
+}
