@@ -1,0 +1,31 @@
+:root {
+  --bordeaux: #5c1f06;
+  --accent: #cd7f5d;
+  --button-bg: #c9ada1;
+  --button-border: #8a6f63;
+  --text: #1a1a1a;
+  --white: #ffffff;
+  --line: #8b5a45;
+  --font-heading: 'Titillium Web', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bordeaux);
+    font-family: var(--font-body);
+    color: va
+    r(--text);
+}
+
+#app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+  background: var(--white);
+}
+
+h1 {
+  color: var(--accent);
+  font-family: var(--font-heading);
+}

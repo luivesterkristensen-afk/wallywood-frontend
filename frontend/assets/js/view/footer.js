@@ -20,7 +20,7 @@ cvr.textContent = "CVR: 12345678"
 mail.textContent = "MAIL: info@wallywood.dk"
 mobil.textContent = "MOBIL: +45 9812 3456"
 
-social.src = "./assets/img/Socialmedia.png"
+social.src = "./img/Socialmedia.png"
 social.alt = "Sociale medier"
 
 firm.appendChild(firmName)
