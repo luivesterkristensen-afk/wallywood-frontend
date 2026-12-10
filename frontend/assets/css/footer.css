@@ -1,0 +1,26 @@
+footer {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+footer div:first-child {
+  width: 250px;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer strong {
+  color: var(--accent);
+  font-family: var(--font-heading);
+}
+
+footer img {
+  margin-left: auto;
+  height: 30px;
+}

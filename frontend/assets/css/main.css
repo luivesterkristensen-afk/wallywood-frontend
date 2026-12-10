@@ -1,16 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Titillium+Web:wght@400;600;700;900&display=swap');
 
-:root {
-  --bordeaux: #5c1f06;
-  --accent: #D97852;
-  --button-bg: #D1B3A7;
-  --button-border: #524641;
-  --link: #4088AD;
-  --text: #1a1a1a;
-  --white: #ffffff;
-  --line: #5C1F06;
-
-  --font-heading: 'Titillium Web', sans-serif;
-  --font-body: 'Open Sans', sans-serif;
-}
-
+@import "base.css";
+@import "nav.css";
+@import "omos.css";
+@import "kontaktos.css";
+@import "footer.css";
+@import "knap.css";
+@import "forside.css";
