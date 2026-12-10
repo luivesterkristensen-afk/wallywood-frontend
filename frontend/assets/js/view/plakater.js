@@ -33,7 +33,7 @@ export async function plakaterSide(place, genreSlug = ""){
         const pris = document.createElement("p")
 
         image.addEventListener("click", (event) =>{
-            plakatDetails(place, element)
+            window.location.hash = `#/plakater/${element.id}`
         })
 
         title.textContent = name
