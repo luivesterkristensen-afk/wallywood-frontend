@@ -5,6 +5,7 @@ import { kontaktos } from "../view/kontaktos.js";
 import { plakaterSide } from "../view/plakater.js";
 import { plakatDetails } from "../view/plakater-detaljer.js";
 import { fetchData } from "../model/fetch.js";
+import { logIn } from "../view/logIn.js";
 
 
 export const initRouter = () => {
@@ -66,7 +67,7 @@ export const handleRoute = async () => {
     }
 
     if (segments.length === 1 && segments[0] === "login") {
-        heading.textContent = "Login";
+        logIn(dynSection)
         return;
     }
 
