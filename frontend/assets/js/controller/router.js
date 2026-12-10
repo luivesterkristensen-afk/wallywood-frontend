@@ -1,7 +1,10 @@
 import { figures, forside } from "../view/forside.js";
+import { farvoritSection } from "../view/favoritsection.js";
 import { omos } from "../view/omos.js";
 import { kontaktos } from "../view/kontaktos.js";
 import { plakaterSide } from "../view/plakater.js";
+import { plakatDetails } from "../view/plakater-detaljer.js";
+import { fetchData } from "../model/fetch.js";
 
 
 export const initRouter = () => {
@@ -36,13 +39,20 @@ export const handleRoute = async () => {
     if (segments[0] === "plakater") {
         if (segments.length === 1) {
             await plakaterSide(dynSection)
+            await farvoritSection(dynSection)
             return;
         }
 
         if (segments.length === 2) {
-            heading.textContent = "Plakatdetaljer";
+            const poster = await fetchData(`http://localhost:4000/posters/${segments[1]}`);
+            await plakatDetails(dynSection, poster);
             return;
         }
+    }
+
+    if (segments.length === 1 && segments[0] === "favoritter") {
+        await farvoritSection(dynSection);
+        return;
     }
 
     if (segments.length === 1 && segments[0] === "om-os") {
