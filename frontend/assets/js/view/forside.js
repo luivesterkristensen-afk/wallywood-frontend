@@ -1,4 +1,5 @@
 import { fetchData } from "../model/fetch.js";
+import { addToCart } from "./components/addtilkurv.js";
 
 export function forside(app){
     const div = document.createElement("div");
@@ -42,7 +43,7 @@ export async function figures(app){
         figurGenreText.textContent = poster.genres
             .map(({ genre }) => genre.title)
             .join(", ");
-        figurLæsKnap.textContent = "Læs mere";
+figurLæsKnap.textContent = "Læs mere";
         likeIcon.src = "./img/Vector.svg";
         likeIcon.alt = "";
         figurLikeKnap.appendChild(likeIcon);
