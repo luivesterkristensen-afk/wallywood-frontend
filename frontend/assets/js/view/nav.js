@@ -9,6 +9,7 @@ const plakater = document.createElement("a")
 const omOs = document.createElement("a")
 const kontaktOs = document.createElement("a")
 const logIn = document.createElement("a")
+const favoritter = document.createElement("a")
 const kurvknap = document.createElement("img")
 
 logo.src = "./img/WALLYWOOD.svg"
@@ -22,6 +23,8 @@ kontaktOs.href = "#/kontakt-os"
 kontaktOs.textContent = "Kontakt os"
 logIn.href = "#/login"
 logIn.textContent = "Login"
+favoritter.href = "#/favoritter"
+favoritter.textContent = "Favoritter"
 kurvknap.src = "./img/Cart.svg"
 
 
@@ -31,6 +34,7 @@ div.appendChild(plakater)
 div.appendChild(omOs)
 div.appendChild(kontaktOs)
 div.appendChild(logIn)
+div.appendChild(favoritter)
 
 
 navbar.appendChild(div)
