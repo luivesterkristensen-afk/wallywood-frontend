@@ -16,7 +16,7 @@ export async function plakaterSide(place, genreSlug = ""){
     const records = await fetchData(url)
 
     await genreFilter(place, (valgtSlug) => {
-        return plakaterSide(place, valgtSlug)
+        plakaterSide(place, valgtSlug)
     })
     const plakater = document.createElement("section")
     plakater.id = "plakater"
