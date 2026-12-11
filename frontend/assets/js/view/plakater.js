@@ -20,7 +20,7 @@ export async function plakaterSide(place, genreSlug = ""){
     })
     const plakater = document.createElement("section")
     plakater.id = "plakater"
-    plakater.innerHTML = `<h1>INDSÆT GENRE VARIABEL</h1><div></div>`
+    plakater.innerHTML = `<h1>Plakater</h1><div></div>`
     const grid = plakater.querySelector("div")
 
 
