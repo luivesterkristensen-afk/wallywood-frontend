@@ -1,0 +1,169 @@
+.side-titel {
+  margin: 0 0 24px;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: #cd7f5a;
+}
+
+/* Plakat-liste */
+.plakater-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.plakater-layout > :first-child {
+  width: 180px;
+  flex-shrink: 0;
+  padding-right: 30px;
+  border-right: 1px solid #8a4a38;
+  align-self: stretch;
+}
+
+.plakater-layout > :first-child h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.plakater-layout > :first-child h3 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.plakater-layout > :first-child ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plakater-layout > :first-child button {
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.plakater-layout > :first-child button:hover {
+  color: #cd7f5a;
+}
+
+#plakater {
+  flex: 1;
+}
+
+#plakater h1 {
+  margin: 0 0 30px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+}
+
+#plakater > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 30px;
+}
+
+#plakater article {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+#plakater article > img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+#plakater article h3 {
+  margin: 8px 0 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+#plakater article p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+#plakater article .buttons {
+  margin-top: auto;
+}
+
+/* Knapper: "Læg i kurv" + hjerte (liste og detaljer) */
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.buttons button {
+  margin: 0;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background-color: #dcb9a6;
+  border: 1px solid #8a4a38;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.buttons button:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background-color: #dcb9a6;
+}
+
+.buttons button:hover {
+  background-color: #cd7f5a;
+}
+
+/* Plakat-detaljer */
+.plakat-detaljer {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.plakat-detaljer > div {
+  flex: 1;
+}
+
+.plakat-detaljer h2 {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.plakat-detaljer p {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plakat-detaljer .pris {
+  margin: 28px 0 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.plakat-detaljer .buttons {
+  justify-content: flex-start;
+}
+
+.plakat-detaljer > img {
+  width: 33%;
+  display: block;
+}

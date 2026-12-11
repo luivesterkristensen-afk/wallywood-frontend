@@ -5,11 +5,11 @@ export async function plakatDetails(place, selectedElement) {
     place.innerHTML = ""
 
     const details = `
-    <section>
+    <section class="plakat-detaljer">
     <div>
     <h2>${selectedElement.name}</h2>
     <p>${selectedElement.description}</p>
-    <p>Pris: ${selectedElement.price} DKK</p>
+    <p class="pris">Pris: ${selectedElement.price} DKK</p>
     <div class="buttons">
     </div>
     </div>

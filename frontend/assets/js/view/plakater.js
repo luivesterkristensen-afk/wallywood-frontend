@@ -15,12 +15,27 @@ export async function plakaterSide(place, genreSlug = ""){
 
     const records = await fetchData(url)
 
-    await genreFilter(place, (valgtSlug) => {
+    const sideTitel = document.createElement("h1")
+    sideTitel.className = "side-titel"
+    sideTitel.textContent = "Plakater"
+    place.appendChild(sideTitel)
+
+    const layout = document.createElement("div")
+    layout.className = "plakater-layout"
+
+    await genreFilter(layout, (valgtSlug) => {
         plakaterSide(place, valgtSlug)
     })
+
+    let genreNavn = "Alle plakater"
+    if (genreSlug) {
+        const tekst = genreSlug.replaceAll("-", " ")
+        genreNavn = tekst.charAt(0).toUpperCase() + tekst.slice(1)
+    }
+
     const plakater = document.createElement("section")
     plakater.id = "plakater"
-    plakater.innerHTML = `<h1>INDSÆT GENRE VARIABEL</h1><div></div>`
+    plakater.innerHTML = `<h1>${genreNavn} - ${records.length} plakater</h1><div></div>`
     const grid = plakater.querySelector("div")
 
 
@@ -31,6 +46,9 @@ export async function plakaterSide(place, genreSlug = ""){
         const image = document.createElement("img")
         const title = document.createElement("h3")
         const pris = document.createElement("p")
+        const knapper = document.createElement("div")
+
+        knapper.className = "buttons"
 
         image.addEventListener("click", (event) =>{
             window.location.hash = `#/plakater/${element.id}`
@@ -40,15 +58,18 @@ export async function plakaterSide(place, genreSlug = ""){
         image.src = imageUrl
         pris.textContent = "Kr. " + price
 
+        addToCart(knapper)
+        favorite(knapper)
+
         card.appendChild(image)
         card.appendChild(title)
         card.appendChild(pris)
-        addToCart(card)
-        favorite(card)
+        card.appendChild(knapper)
 
         grid.appendChild(card)
 
     });
-    
-    place.appendChild(plakater)
+
+    layout.appendChild(plakater)
+    place.appendChild(layout)
 }

@@ -1,0 +1,52 @@
+.plakat-detaljer {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.plakat-detaljer > div {
+  flex: 1;
+}
+
+.plakat-detaljer h2 {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.plakat-detaljer p {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plakat-detaljer .pris {
+  margin: 28px 0 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.plakat-detaljer .buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.plakat-detaljer .buttons button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  background-color: #dcb9a6;
+  border: 1px solid #8a4a38;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.plakat-detaljer .buttons button:hover {
+  background-color: #cd7f5a;
+}
+
+.plakat-detaljer img {
+  width: 33%;
+  display: block;
+}
