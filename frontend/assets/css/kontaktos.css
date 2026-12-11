@@ -1,0 +1,89 @@
+#kontakt-overskrift {
+  color: #c97f5a;
+  margin: 0 0 20px;
+}
+
+/* Formularen */
+#kontakt-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 375px;
+}
+
+/* Labels */
+#navn-label,
+#kontakt-email-label,
+#besked-label {
+  display: block;
+  font-size: 1.1rem;
+  color: #000;
+  margin-bottom: 6px;
+}
+
+/* Rød stjerne efter labels */
+#navn-label::after,
+#kontakt-email-label::after,
+#besked-label::after {
+  content: " *";
+  color: #c97f5a;
+}
+
+/* Inputfelter og tekstområde */
+#navn,
+#kontakt-email,
+#besked {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  background: #f5f4f2;
+  border: none;
+  border-top: 2px solid #d3c4bb;
+  border-radius: 0;
+  outline: none;
+}
+
+#besked {
+  height: 130px;
+  resize: vertical;
+}
+
+#navn::placeholder,
+#kontakt-email::placeholder,
+#besked::placeholder {
+  color: #b9b3ae;
+}
+
+#navn:focus,
+#kontakt-email:focus,
+#besked:focus {
+  background: #efece9;
+  border-top-color: #c97f5a;
+}
+
+/* Knapper */
+#kontakt-knapper {
+  display: flex;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+#send-knap,
+#kontakt-annuller-knap {
+  min-width: 115px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: #000;
+  background: #cbb0a3;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#send-knap:hover,
+#kontakt-annuller-knap:hover {
+  background: #bd9d8e;
+}
