@@ -25,6 +25,13 @@ export function logIn(app) {
     div.appendChild(passwordInput)
     div.appendChild(loginKnap)
     div.appendChild(annuller)
+
+    app.appendChild(overskrift)
+    app.appendChild(glæmtKode)
+    app.appendChild(opret)
+
+
+
     app.appendChild(div)
 
 
