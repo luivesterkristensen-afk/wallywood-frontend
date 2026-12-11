@@ -1,0 +1,104 @@
+#login-overskrift {
+  color: #c97f5a;
+  margin: 0 0 20px;
+}
+
+/* Formularen: 2 kolonner, så knapperne står ved siden af hinanden */
+#login-form {
+  display: grid;
+  grid-template-columns: 170px 170px;
+  column-gap: 20px;
+  max-width: 560px;
+}
+
+/* Labels og felter fylder hele bredden */
+#email-label,
+#password-label,
+#email,
+#password {
+  grid-column: 1 / -1;
+}
+
+/* Labels */
+#email-label,
+#password-label {
+  display: block;
+  font-size: 1.1rem;
+  color: #000;
+  margin-bottom: 6px;
+}
+
+/* Rød stjerne */
+#email-label::after,
+#password-label::after {
+  content: " *";
+  color: #c97f5a;
+}
+
+/* Inputfelter */
+#email,
+#password {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  background: #f5f4f2;
+  border: none;
+  border-top: 2px solid #d3c4bb;
+  border-radius: 0;
+  outline: none;
+}
+
+#email::placeholder,
+#password::placeholder {
+  color: #b9b3ae;
+}
+
+#email:focus,
+#password:focus {
+  background: #efece9;
+  border-top-color: #c97f5a;
+}
+
+/* Knapper */
+#login-knap,
+#annuller-knap {
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: #000;
+  background: #cbb0a3;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#login-knap:hover,
+#annuller-knap:hover {
+  background: #bd9d8e;
+}
+
+/* Links under formularen */
+#glemt-kode,
+#opret-profil {
+  display: block;
+  width: fit-content;
+  color: #4a82a8;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+#glemt-kode {
+  margin-top: 40px;
+}
+
+#opret-profil {
+  margin-top: 10px;
+}
+
+#glemt-kode:hover,
+#opret-profil:hover {
+  text-decoration: underline;
+}   
