@@ -13,6 +13,7 @@ export const initRouter = () => {
     handleRoute();
 }
 
+
 export const handleRoute = async () => {
     const hash = window.location.hash || "#/";
     const cleanHash = hash.replace(/^#\/?/, "");
