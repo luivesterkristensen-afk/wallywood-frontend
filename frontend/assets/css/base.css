@@ -29,3 +29,9 @@ h1 {
   color: var(--accent);
   font-family: var(--font-heading);
 }
+
+/* BARE FOR IKKE AT FÅ BILLEDERNE UD AF FRAME */
+#dyn img {
+  max-width: 100%;
+  height: auto;
+}
